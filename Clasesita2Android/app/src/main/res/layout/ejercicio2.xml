@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ejercicio 2 relativelayout con una tarjeta de noticia
+    conceptos layout_toendof layout_below layout_alignparentend e id
+
+    tarea 1 se agrego tvautor debajo de la fecha con layout_below tvfecha
+    tarea 2 leer mas usa layout_alignbottom imgnoticia y layout_alignparentend
+    se quito el layout_below del boton para que no choque con alignbottom
+    la fecha y el autor usan layout_tostartof btnleer para no quedar debajo del boton
+    tarea 3 en un relativelayout cada vista se ubica respecto a otra usando su id
+    si se borra el id de la imagen toendof y alignbottom ya no tienen a quien referirse
+    el proyecto no compila y si se borran esas referencias todo se apila arriba a la izquierda
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_light"
+    tools:context=".Ejercicio2Activity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- titulo de la ventana -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:text="@string/btn_ejercicio2"
+            android:textColor="@color/black"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <!-- tarjeta de noticia hecha con relativelayout -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/card_bg"
+            android:padding="16dp">
+
+            <!-- imagen a la izquierda que sirve de referencia para las demas vistas -->
+            <ImageView
+                android:id="@+id/imgNoticia"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:contentDescription="@string/ej2_imagen_desc"
+                android:src="@mipmap/ic_launcher" />
+
+            <!-- en relativelayout no sirve 0dp asi que se usa toendof y alignparentend
+                 para que el titulo ocupe solo el espacio a la derecha de la imagen -->
+            <TextView
+                android:id="@+id/tvTitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_marginStart="12dp"
+                android:layout_toEndOf="@id/imgNoticia"
+                android:text="@string/ej2_titulo"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- fecha debajo del titulo -->
+            <TextView
+                android:id="@+id/tvFecha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tvTitulo"
+                android:layout_marginStart="12dp"
+                android:layout_toStartOf="@+id/btnLeer"
+                android:layout_toEndOf="@id/imgNoticia"
+                android:text="@string/ej2_fecha" />
+
+            <!-- tarea 1 autor debajo de la fecha -->
+
+            <!-- tarea 2 boton alineado al borde inferior de la imagen -->
+
+            <TextView
+                android:id="@+id/tvAutor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tvFecha"
+                android:layout_marginStart="13dp"
+                android:layout_marginTop="0dp"
+                android:layout_marginEnd="-1dp"
+                android:layout_toStartOf="@+id/btnLeer"
+                android:layout_toEndOf="@id/imgNoticia"
+                android:text="@string/ej2_autor"
+                android:textStyle="italic" />
+
+            <Button
+                android:id="@+id/btnLeer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignBottom="@id/imgNoticia"
+                android:layout_alignParentEnd="true"
+                android:text="@string/ej2_leer_mas" />
+
+        </RelativeLayout>
+
+        <!-- boton para volver a la botonera -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRegresar"
+            android:layout_width="220dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="32dp"
+            android:text="@string/btn_regresar"
+            android:textSize="16sp"
+            app:cornerRadius="16dp" />
+
+    </LinearLayout>
+</ScrollView>

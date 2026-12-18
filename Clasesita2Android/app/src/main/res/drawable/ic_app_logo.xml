@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- logo de la app: un robot propio dibujado como vector para la pantalla de inicio -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- antena con bolita -->
+    <path
+        android:pathData="M100,52 L100,30"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeColor="@color/logo_yellow" />
+    <path
+        android:pathData="M100,24 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"
+        android:fillColor="@color/logo_yellow" />
+
+    <!-- orejas -->
+    <path
+        android:pathData="M22,96 L22,124 A8,8 0 0,0 38,124 L38,96 A8,8 0 0,0 22,96 Z"
+        android:fillColor="@color/logo_teal_dark" />
+    <path
+        android:pathData="M162,96 L162,124 A8,8 0 0,0 178,124 L178,96 A8,8 0 0,0 162,96 Z"
+        android:fillColor="@color/logo_teal_dark" />
+
+    <!-- cabeza cuadrada con esquinas redondas -->
+    <path
+        android:pathData="M62,52 L138,52 A26,26 0 0,1 164,78 L164,140 A26,26 0 0,1 138,166 L62,166 A26,26 0 0,1 36,140 L36,78 A26,26 0 0,1 62,52 Z"
+        android:fillColor="@color/accent_teal" />
+
+    <!-- visor oscuro -->
+    <path
+        android:pathData="M66,76 L134,76 A14,14 0 0,1 148,90 L148,114 A14,14 0 0,1 134,128 L66,128 A14,14 0 0,1 52,114 L52,90 A14,14 0 0,1 66,76 Z"
+        android:fillColor="@color/logo_navy" />
+
+    <!-- ojos -->
+    <path
+        android:pathData="M78,102 m-11,0 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0"
+        android:fillColor="@color/logo_eye" />
+    <path
+        android:pathData="M122,102 m-11,0 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0"
+        android:fillColor="@color/logo_eye" />
+
+    <!-- sonrisa -->
+    <path
+        android:pathData="M80,144 Q100,156 120,144"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeColor="@color/white" />
+</vector>

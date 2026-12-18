@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ejercicio 3 constraintlayout con una pantalla de login
+    conceptos restricciones horizontales y verticales 0dp o match constraint y margenes
+
+    tarea 1 en horizontal la pantalla se cortaba
+    se bajo el margen superior a 32dp y todo va dentro de un scrollview
+    asi en horizontal se puede desplazar y sigue siendo usable
+    tarea 2 se agrego el checkbox recordarme entre la contraseña y los botones
+    ahora los botones se restringen a cbrecordarme
+    tarea 3 una guideline vertical al 50 por ciento divide la pantalla
+    ingresar va de parent a la guia y cancelar de la guia a parent
+    los dos usan 0dp y quedan lado a lado con el mismo ancho
+    tarea 4 si se quita una restriccion horizontal la vista se pega a un borde y deja de centrarse
+    el editor avisa missing constraints y si se quitan las dos la vista salta a x 0
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_light"
+    android:fillViewport="true"
+    tools:context=".Ejercicio3Activity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="24dp">
+
+        <!-- titulo centrado con restricciones a los dos lados -->
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/ej3_titulo"
+            android:textColor="@color/black"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- campos con ancho 0dp que se estiran de borde a borde -->
+        <EditText
+            android:id="@+id/etCorreo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:autofillHints="emailAddress"
+            android:hint="@string/ej3_correo"
+            android:inputType="textEmailAddress"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitulo" />
+
+        <EditText
+            android:id="@+id/etClave"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:autofillHints="password"
+            android:hint="@string/ej3_clave"
+            android:inputType="textPassword"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etCorreo" />
+
+        <!-- tarea 2 checkbox entre la contraseña y los botones -->
+        <CheckBox
+            android:id="@+id/cbRecordarme"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/ej3_recordarme"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etClave" />
+
+        <!-- tarea 3 guideline vertical al 50 por ciento -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guiaCentro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.5" />
+
+        <!-- ingresar va desde parent hasta la guia -->
+        <Button
+            android:id="@+id/btnIngresar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="8dp"
+            android:text="@string/ej3_ingresar"
+            app:layout_constraintEnd_toStartOf="@id/guiaCentro"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cbRecordarme" />
+
+        <!-- cancelar va desde la guia hasta parent -->
+        <Button
+            android:id="@+id/btnCancelar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/ej3_cancelar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/guiaCentro"
+            app:layout_constraintTop_toBottomOf="@id/cbRecordarme" />
+
+        <!-- enlace de registro centrado debajo de los botones -->
+        <TextView
+            android:id="@+id/tvRegistro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/ej3_registro"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnIngresar" />
+
+        <!-- boton para volver a la botonera -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRegresar"
+            android:layout_width="220dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="32dp"
+            android:text="@string/btn_regresar"
+            android:textSize="16sp"
+            app:cornerRadius="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvRegistro" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="primary_blue">#1E88E5</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="accent_teal">#00ACC1</color>
+    <color name="accent_purple">#8E24AA</color>
+    <color name="bg_light">#F5F7FA</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="icon_circle_bg">#E3F2FD</color>
+    <color name="icon_tint">#1E88E5</color>
+    <!-- colores del logo de inicio -->
+    <color name="logo_navy">#0B2545</color>
+    <color name="logo_teal_dark">#00838F</color>
+    <color name="logo_yellow">#FFC857</color>
+    <color name="logo_eye">#7CF5FF</color>
+</resources>

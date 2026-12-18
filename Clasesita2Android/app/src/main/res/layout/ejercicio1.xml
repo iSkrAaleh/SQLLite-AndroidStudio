@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ejercicio 1 linearlayout con una tarjeta de perfil
+    conceptos orientation gravity layout_weight layout_margintop y layouts anidados
+
+    tarea 1 los botones usan layout_width 0dp y layout_weight 1 por eso miden lo mismo
+    tarea 2 si mensaje tiene layout_weight 2 y solo estan seguir y mensaje
+    mensaje ocupa dos tercios del ancho y seguir un tercio
+    el espacio se reparte en proporcion a los pesos
+    se dejo en 1 para cumplir la tarea 3
+    tarea 3 se agrego el boton compartir con el mismo peso que seguir
+    tarea 4 la biografia se limita a tres lineas con maxlines 3 y ellipsize end
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_light"
+    tools:context=".Ejercicio1Activity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- foto de perfil centrada -->
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginTop="24dp"
+            android:contentDescription="@string/foto_perfil"
+            android:src="@mipmap/ic_launcher_round" />
+
+        <!-- nombre y carrera debajo de la foto -->
+        <TextView
+            android:id="@+id/tvNombre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/nombre"
+            android:textColor="@color/black"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCarrera"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/carrera"
+            android:textSize="14sp" />
+
+        <!-- fila de botones con un linearlayout horizontal anidado -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnSeguir"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/seguir"
+                android:textSize="13sp" />
+
+            <!-- tarea 2 aqui se prueba cambiar layout_weight a 2 -->
+            <Button
+                android:id="@+id/btnMensaje"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/mensaje"
+                android:textSize="13sp" />
+
+            <!-- tarea 3 tercer boton con el mismo peso que seguir -->
+            <Button
+                android:id="@+id/btnCompartir"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/compartir"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- tarea 4 biografia limitada a tres lineas -->
+        <TextView
+            android:id="@+id/tvBiografia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:text="@string/biografia"
+            android:textSize="14sp" />
+
+        <!-- boton para volver a la botonera -->
+        <com.google.android.material.button.MaterialButton
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/btnRegresar"
+            android:layout_width="220dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="32dp"
+            android:text="@string/btn_regresar"
+            android:textSize="16sp"
+            app:cornerRadius="16dp" />
+
+    </LinearLayout>
+</ScrollView>

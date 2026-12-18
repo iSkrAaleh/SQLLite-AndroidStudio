@@ -1,0 +1,8 @@
+# archivos generados por Android Studio que no se suben
+build/
+.gradle/
+.idea/
+.kotlin/
+local.properties
+*.iml
+.DS_Store
